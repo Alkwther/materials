@@ -51,6 +51,48 @@ body{font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#0d0d1a,
 .tab-page{display:none;padding:14px}
 .tab-page.active{display:block}
 
+
+/* Accounts tab */
+.acc-hero{border-radius:12px;padding:20px 16px;text-align:center;margin-bottom:12px;background:linear-gradient(135deg,#0f5132,#198754);border:2px solid #6bdc9a;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.acc-hero.neg{background:linear-gradient(135deg,#7a1212,#c0392b);border-color:#ff9b9b}
+.acc-hero-lbl{font-size:16px;font-weight:900;color:#fff}
+.acc-hero-amt{font-size:38px;font-weight:900;color:#fff;direction:ltr;margin:6px 0 2px;line-height:1.2}
+.acc-hero-cur{font-size:14px;font-weight:700;color:rgba(255,255,255,.92)}
+.acc-hero-cur b{color:#fff;font-size:15px;direction:ltr;unicode-bidi:isolate}
+.acc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.acc-kpi{border-radius:10px;padding:12px 6px;text-align:center;background:#16213e;border:2px solid}
+.acc-kpi.blue{border-color:#4aa3ff}.acc-kpi.orange{border-color:#ff9f43}.acc-kpi.gold{border-color:#e8c97a}
+.acc-kpi-lbl{font-size:12.5px;font-weight:900;color:#fff;margin-bottom:6px}
+.acc-kpi-amt{font-size:17px;font-weight:900;direction:ltr}
+.acc-kpi.blue .acc-kpi-amt{color:#6ab8ff}.acc-kpi.orange .acc-kpi-amt{color:#ffb366}.acc-kpi.gold .acc-kpi-amt{color:#ffd978}
+.acc-kpi-cur{font-size:11px;font-weight:700;color:rgba(255,255,255,.7);margin-top:3px}
+.acc-sec{background:#16213e;border:2px solid #c8a44a;border-radius:12px;padding:14px;margin-bottom:16px}
+.acc-sec-hdr{font-size:17px;font-weight:900;color:#ffd978;margin-bottom:12px;text-align:center}
+.acc-sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.acc-sel label{display:block;font-size:13px;font-weight:900;color:#fff;margin-bottom:5px}
+.acc-sel select{width:100%;padding:11px 10px;border-radius:8px;border:2px solid #c8a44a;background:#0d0d1a;color:#fff;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700}
+.acc-sel select option{color:#111;background:#fff}
+.acc-period{text-align:center;font-size:15px;font-weight:900;color:#0d0d1a;background:#e8c97a;border-radius:8px;padding:8px;margin-bottom:12px}
+.acc-rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acc-rep{border-radius:10px;padding:14px 8px;text-align:center;background:#0d0d1a;border:2px solid}
+.acc-rep.blue{border-color:#4aa3ff}.acc-rep.orange{border-color:#ff9f43}.acc-rep.green{border-color:#6bdc9a}.acc-rep.red{border-color:#ff7b7b}.acc-rep.gold{border-color:#e8c97a}
+.acc-rep-lbl{font-size:14px;font-weight:900;color:#fff;margin-bottom:6px}
+.acc-rep-amt{font-size:22px;font-weight:900;direction:ltr}
+.acc-rep.blue .acc-rep-amt{color:#6ab8ff}.acc-rep.orange .acc-rep-amt{color:#ffb366}.acc-rep.green .acc-rep-amt{color:#5eea98}.acc-rep.red .acc-rep-amt{color:#ff8f8f}.acc-rep.gold .acc-rep-amt{color:#ffd978}
+.acc-list-title{font-size:17px;font-weight:900;color:#ffd978;margin:4px 2px 10px}
+.acc-row{background:#16213e;border:1.5px solid rgba(200,164,74,.5);border-radius:10px;padding:12px;margin-bottom:10px}
+.acc-row-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.acc-row-name{font-size:16px;font-weight:900;color:#fff}
+.acc-row-date{font-size:12px;font-weight:700;color:#e8c97a;direction:ltr;white-space:nowrap}
+.acc-row-meta{font-size:13.5px;font-weight:700;color:rgba(255,255,255,.85);margin-bottom:10px}
+.acc-row-meta b{color:#ffd978}
+.acc-row-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.acc-n{border-radius:8px;padding:7px 4px;text-align:center;background:#0d0d1a}
+.acc-n small{display:block;font-size:11.5px;font-weight:900;color:rgba(255,255,255,.8);margin-bottom:2px}
+.acc-n span{display:block;font-size:14.5px;font-weight:900;direction:ltr}
+.acc-n.s span{color:#6ab8ff}.acc-n.c span{color:#ffb366}.acc-n.p.pos span{color:#5eea98}.acc-n.p.neg span{color:#ff8f8f}
+.acc-more{width:100%;padding:12px;border-radius:8px;border:2px solid #c8a44a;background:transparent;color:#ffd978;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:900;cursor:pointer;margin-bottom:10px}
+
 /* Summary cards */
 .summ{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
 @media(min-width:520px){.summ{grid-template-columns:repeat(4,1fr)}}
@@ -356,43 +398,42 @@ tbody td{padding:9px 12px;font-size:12px;color:rgba(245,240,232,.8);border-botto
 
   <!-- ===================== TAB: ACCOUNTS ===================== -->
   <div class="tab-page" id="tab-accounts">
-    <div class="summ">
-      <div class="s-card"><div class="s-lbl">إجمالي المبيعات (الكل)</div><div class="s-amt" id="accTotalSales">0</div><div class="s-cur">دينار عراقي</div></div>
-      <div class="s-card"><div class="s-lbl">إجمالي التكلفة (الكل)</div><div class="s-amt" id="accTotalCost">0</div><div class="s-cur">دينار عراقي</div></div>
-      <div class="s-card"><div class="s-lbl">إجمالي الربح (الكل)</div><div class="s-amt" id="accTotalProfit">0</div><div class="s-cur">دينار عراقي</div></div>
-      <div class="s-card"><div class="s-lbl">عدد عمليات البيع</div><div class="s-amt" id="accSalesCount">0</div></div>
+    <div class="acc-hero" id="accHero">
+      <div class="acc-hero-lbl">💰 صافي الربح الكلي</div>
+      <div class="acc-hero-amt" id="accTotalProfit">0</div>
+      <div class="acc-hero-cur">دينار عراقي &nbsp;•&nbsp; نسبة الربح: <b id="accMargin">0%</b></div>
+    </div>
+    <div class="acc-grid">
+      <div class="acc-kpi blue"><div class="acc-kpi-lbl">إجمالي المبيعات</div><div class="acc-kpi-amt" id="accTotalSales">0</div><div class="acc-kpi-cur">دينار</div></div>
+      <div class="acc-kpi orange"><div class="acc-kpi-lbl">إجمالي التكلفة</div><div class="acc-kpi-amt" id="accTotalCost">0</div><div class="acc-kpi-cur">دينار</div></div>
+      <div class="acc-kpi gold"><div class="acc-kpi-lbl">عدد العمليات</div><div class="acc-kpi-amt" id="accSalesCount">0</div><div class="acc-kpi-cur">عملية بيع</div></div>
     </div>
 
-    <div class="card">
-      <div class="card-hdr"><span style="font-size:18px">📅</span><h3>تقرير شهري / سنوي</h3></div>
-      <div class="card-body">
-        <div class="report-select">
-          <select id="reportYear" onchange="renderReport()"></select>
+    <div class="acc-sec">
+      <div class="acc-sec-hdr">📅 تقرير شهري / سنوي</div>
+      <div class="acc-sel">
+        <div><label>السنة</label><select id="reportYear" onchange="renderReport()"></select></div>
+        <div><label>الشهر</label>
           <select id="reportMonth" onchange="renderReport()">
-            <option value="all">كل السنة (تقرير سنوي)</option>
+            <option value="all">كل السنة</option>
             <option value="0">يناير</option><option value="1">فبراير</option><option value="2">مارس</option>
             <option value="3">أبريل</option><option value="4">مايو</option><option value="5">يونيو</option>
             <option value="6">يوليو</option><option value="7">أغسطس</option><option value="8">سبتمبر</option>
             <option value="9">أكتوبر</option><option value="10">نوفمبر</option><option value="11">ديسمبر</option>
           </select>
         </div>
-        <div class="summ" style="margin-bottom:10px">
-          <div class="s-card"><div class="s-lbl">مبيعات الفترة</div><div class="s-amt" id="repSales">0</div><div class="s-cur">دينار عراقي</div></div>
-          <div class="s-card"><div class="s-lbl">تكلفة الفترة</div><div class="s-amt" id="repCost">0</div><div class="s-cur">دينار عراقي</div></div>
-          <div class="s-card"><div class="s-lbl">ربح الفترة</div><div class="s-amt" id="repProfit">0</div><div class="s-cur">دينار عراقي</div></div>
-          <div class="s-card"><div class="s-lbl">عدد العمليات</div><div class="s-amt" id="repCount">0</div></div>
-        </div>
+      </div>
+      <div class="acc-period" id="repTitle">—</div>
+      <div class="acc-rep-grid">
+        <div class="acc-rep blue"><div class="acc-rep-lbl">المبيعات</div><div class="acc-rep-amt" id="repSales">0</div></div>
+        <div class="acc-rep orange"><div class="acc-rep-lbl">التكلفة</div><div class="acc-rep-amt" id="repCost">0</div></div>
+        <div class="acc-rep green" id="repProfitBox"><div class="acc-rep-lbl">الربح</div><div class="acc-rep-amt" id="repProfit">0</div></div>
+        <div class="acc-rep gold"><div class="acc-rep-lbl">عدد العمليات</div><div class="acc-rep-amt" id="repCount">0</div></div>
       </div>
     </div>
 
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr><th>#</th><th>المادة</th><th>الزبون</th><th>الكمية</th><th>الإجمالي</th><th>التكلفة</th><th>الربح</th><th>التاريخ</th></tr>
-        </thead>
-        <tbody id="accBody"></tbody>
-      </table>
-    </div>
+    <div class="acc-list-title">🧾 سجل عمليات البيع</div>
+    <div id="accList"></div>
   </div>
 </div>
 
@@ -1721,6 +1762,8 @@ function downloadPriceListPdf() {
 }
 
 /* ───────── ACCOUNTS TAB ───────── */
+var accShown = 40;
+var MONTH_NAMES_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function renderAccounts() {
   var totalSale = 0, totalCost = 0, totalProfit = 0;
   sales.forEach(function(s) {
@@ -1732,26 +1775,28 @@ function renderAccounts() {
   document.getElementById('accTotalCost').textContent = fmt(totalCost);
   document.getElementById('accTotalProfit').textContent = fmt(totalProfit);
   document.getElementById('accSalesCount').textContent = sales.length;
+  document.getElementById('accMargin').textContent = (totalSale > 0 ? (Math.round(totalProfit / totalSale * 1000) / 10) : 0) + '%';
+  document.getElementById('accHero').classList.toggle('neg', totalProfit < 0);
 
-  var tbody = document.getElementById('accBody');
+  var list = document.getElementById('accList');
   if (!sales.length) {
-    tbody.innerHTML = '<tr><td colspan="8"><div class="empty">لا توجد بيانات بعد</div></td></tr>';
+    list.innerHTML = '<div class="empty">لا توجد عمليات بيع بعد</div>';
     return;
   }
   var rows = '';
-  sales.slice(0, 80).forEach(function(s, i) {
-    rows += '<tr>';
-    rows += '<td style="color:rgba(200,164,74,.4)">' + (sales.length - i) + '</td>';
-    rows += '<td style="font-weight:700;color:#e8c97a">' + s.materialName + '</td>';
-    rows += '<td>' + s.customer + '</td>';
-    rows += '<td>' + s.quantity + '</td>';
-    rows += '<td style="direction:ltr;text-align:left;color:#6bdc9a">' + fmt(s.totalSale) + '</td>';
-    rows += '<td style="direction:ltr;text-align:left;color:#f08080">' + fmt(s.totalCost) + '</td>';
-    rows += '<td style="direction:ltr;text-align:left;color:#e8c97a;font-weight:700">' + fmt(s.profit) + '</td>';
-    rows += '<td style="font-size:11px">' + s.date + '</td>';
-    rows += '</tr>';
+  sales.slice(0, accShown).forEach(function(s, i) {
+    var pos = s.profit >= 0;
+    rows += '<div class="acc-row">';
+    rows += '<div class="acc-row-top"><div class="acc-row-name">' + esc(s.materialName) + '</div><div class="acc-row-date">' + esc(s.date) + '</div></div>';
+    rows += '<div class="acc-row-meta">👤 ' + esc(s.customer || '—') + ' &nbsp;•&nbsp; الكمية: <b>' + esc(String(s.quantity)) + ' ' + esc(s.unitLabel || 'قطعة') + '</b></div>';
+    rows += '<div class="acc-row-nums">';
+    rows += '<div class="acc-n s"><small>الإجمالي</small><span>' + fmt(s.totalSale) + '</span></div>';
+    rows += '<div class="acc-n c"><small>التكلفة</small><span>' + fmt(s.totalCost) + '</span></div>';
+    rows += '<div class="acc-n p ' + (pos ? 'pos' : 'neg') + '"><small>الربح</small><span>' + fmt(s.profit) + '</span></div>';
+    rows += '</div></div>';
   });
-  tbody.innerHTML = rows;
+  if (sales.length > accShown) rows += '<button class="acc-more" onclick="accShown+=40;renderAccounts()">عرض المزيد (' + (sales.length - accShown) + ' متبقية)</button>';
+  list.innerHTML = rows;
 }
 
 function populateYears() {
@@ -1767,16 +1812,16 @@ function populateYears() {
 }
 
 function renderReport() {
-  var year = document.getElementById('reportYear').value;
+  var ysel = document.getElementById('reportYear');
+  if (!ysel.options.length) populateYears();
+  var year = ysel.value;
   var month = document.getElementById('reportMonth').value;
   if (!year) return;
 
   var filtered = sales.filter(function(s) {
     var parts = s.date.split('-');
-    var sYear = parts[0];
-    var sMonth = (parseInt(parts[1]) - 1).toString();
-    if (sYear !== year) return false;
-    if (month !== 'all' && sMonth !== month) return false;
+    if (parts[0] !== year) return false;
+    if (month !== 'all' && (parseInt(parts[1]) - 1).toString() !== month) return false;
     return true;
   });
 
@@ -1787,9 +1832,11 @@ function renderReport() {
     totalProfit += s.profit;
   });
 
+  document.getElementById('repTitle').textContent = month === 'all' ? ('تقرير سنة ' + year) : ('تقرير شهر ' + MONTH_NAMES_AR[parseInt(month)] + ' ' + year);
   document.getElementById('repSales').textContent = fmt(totalSale);
   document.getElementById('repCost').textContent = fmt(totalCost);
   document.getElementById('repProfit').textContent = fmt(totalProfit);
+  document.getElementById('repProfitBox').className = 'acc-rep ' + (totalProfit < 0 ? 'red' : 'green');
   document.getElementById('repCount').textContent = filtered.length;
 }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alkawthar-materials-v16';
+const CACHE_NAME = 'alkawthar-materials-v17';
 const CORE_ASSETS = [
   './index.html',
   './manifest.json',
