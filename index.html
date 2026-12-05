@@ -93,6 +93,20 @@ body{font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#0d0d1a,
 .acc-n.s span{color:#6ab8ff}.acc-n.c span{color:#ffb366}.acc-n.p.pos span{color:#5eea98}.acc-n.p.neg span{color:#ff8f8f}
 .acc-more{width:100%;padding:12px;border-radius:8px;border:2px solid #c8a44a;background:transparent;color:#ffd978;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:900;cursor:pointer;margin-bottom:10px}
 
+
+/* Add-material mode switch & purchase preview */
+.mode-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e4dccb;border-radius:8px;padding:4px;margin-bottom:14px}
+.mode-seg button{padding:12px 6px;border:none;border-radius:6px;background:transparent;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:900;color:#6b5520;cursor:pointer}
+.mode-seg button.active{background:linear-gradient(135deg,#9a7a30,#c8a44a);color:#0d0d0d;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.mat-cur-stock{margin-top:8px;padding:10px 12px;border-radius:6px;background:#e8f1fb;border:1.5px solid #4aa3ff;color:#123;font-size:13.5px;font-weight:800}
+.pv-box{border:2px solid #1a6b3c;background:#eaf6ee;border-radius:10px;padding:12px;margin:4px 0 14px;color:#10301d}
+.pv-box h4{font-size:15px;font-weight:900;color:#0f4a27;margin-bottom:8px}
+.pv-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(26,107,60,.35);font-size:13.5px;font-weight:700}
+.pv-row:last-child{border-bottom:none}
+.pv-row b{direction:ltr;text-align:left;color:#0f4a27;font-weight:900}
+.pv-row.big b{font-size:16px}
+.pv-err{color:#a11;font-weight:800;font-size:13.5px}
+
 /* Summary cards */
 .summ{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
 @media(min-width:520px){.summ{grid-template-columns:repeat(4,1fr)}}
@@ -253,17 +267,26 @@ tbody td{padding:9px 12px;font-size:12px;color:rgba(245,240,232,.8);border-botto
     <div class="card">
       <div class="card-hdr gold"><span style="font-size:18px">📦</span><h3 id="matFormTitle">إضافة مادة جديدة</h3></div>
       <div class="card-body">
+        <div class="mode-seg">
+          <button type="button" id="segNew" class="active" onclick="setMatMode('new')">🆕 مادة جديدة</button>
+          <button type="button" id="segExisting" onclick="setMatMode('existing')">📥 مادة موجودة (شراء)</button>
+        </div>
+        <div id="matExistingWrap" style="display:none;margin-bottom:14px">
+          <label class="f-lbl" style="font-size:13px;color:#6b5520">اختر المادة الموجودة</label>
+          <select class="f-inp" id="matExistingSelect" onchange="onMatExistingChange()" style="font-weight:700"></select>
+          <div class="mat-cur-stock" id="matCurStock" style="display:none"></div>
+        </div>
         <div class="f-row">
           <div><label class="f-lbl">اسم المادة</label><input class="f-inp" type="text" id="matName" placeholder="مثال: ورق A4"></div>
           <div><label class="f-lbl">عدد القطع داخل الكارتون</label><input class="f-inp f-num" type="number" id="matPiecesPerCarton" placeholder="0" min="1"></div>
         </div>
         <div class="f-row">
-          <div><label class="f-lbl">عدد الكراتين الحالي</label><input class="f-inp f-num" type="number" id="matCartons" placeholder="0" min="0"></div>
-          <div><label class="f-lbl">قطع إضافية (غير مكتملة كارتون)</label><input class="f-inp f-num" type="number" id="matLoosePieces" placeholder="0" min="0"></div>
+          <div><label class="f-lbl" id="lblMatCartons">عدد الكراتين الحالي</label><input class="f-inp f-num" type="number" id="matCartons" placeholder="0" min="0"></div>
+          <div><label class="f-lbl" id="lblMatLoose">قطع إضافية (غير مكتملة كارتون)</label><input class="f-inp f-num" type="number" id="matLoosePieces" placeholder="0" min="0"></div>
         </div>
         <div class="f-row">
-          <div><label class="f-lbl">سعر شراء الكارتون</label><input class="f-inp f-num" type="number" id="matPurchasePrice" placeholder="0" min="0" oninput="updateComputedPiecePrice()"></div>
-          <div><label class="f-lbl">سعر شحن الكارتون</label><input class="f-inp f-num" type="number" id="matShippingPrice" placeholder="0" min="0" oninput="updateComputedPiecePrice()"></div>
+          <div><label class="f-lbl" id="lblMatPurchase">سعر شراء الكارتون</label><input class="f-inp f-num" type="number" id="matPurchasePrice" placeholder="0" min="0" oninput="updateComputedPiecePrice()"></div>
+          <div><label class="f-lbl" id="lblMatShip">سعر شحن الكارتون</label><input class="f-inp f-num" type="number" id="matShippingPrice" placeholder="0" min="0" oninput="updateComputedPiecePrice()"></div>
         </div>
         <input type="hidden" id="matCartonPrice" value="0">
         <div class="computed-box">
@@ -289,6 +312,7 @@ tbody td{padding:9px 12px;font-size:12px;color:rgba(245,240,232,.8);border-botto
           <div></div>
         </div>
 
+        <div class="pv-box" id="matPreview" style="display:none"></div>
         <input type="hidden" id="matEditId" value="">
         <button class="f-btn gold" id="matBtn" onclick="saveMaterial()">＋ حفظ المادة</button>
       </div>
@@ -679,6 +703,7 @@ function startListen() {
     if (snap.exists()) snap.forEach(function(c) { materials[c.key] = Object.assign({ id: c.key }, c.val()); });
     renderMaterials();
     populateSellDropdown();
+    populateMatExistingSelect();
     renderPriceListEditor();
   }, function() { setSyncBadge(false); });
 
@@ -724,13 +749,17 @@ function clearMaterialForm() {
   document.getElementById('matCartonLabel').value = '';
   document.getElementById('matSheetsPerUnit').value = '';
   document.getElementById('computedPiecePrice').textContent = '0';
-  document.getElementById('matFormTitle').textContent = 'إضافة مادة جديدة';
-  document.getElementById('matBtn').textContent = '＋ حفظ المادة';
+  var ex = (matMode === 'existing');
+  document.getElementById('matFormTitle').textContent = ex ? 'شراء / إضافة مخزون لمادة موجودة' : 'إضافة مادة جديدة';
+  document.getElementById('matBtn').textContent = ex ? '✓ تأكيد الشراء وإضافته للمخزون' : '＋ حفظ المادة';
+  if (ex) { document.getElementById('matExistingSelect').value = ''; document.getElementById('matCurStock').style.display = 'none'; }
+  updateMatPreview();
 }
 
 function editMaterial(id) {
   var m = materials[id];
   if (!m) return;
+  applyMatModeUi('new');
   document.getElementById('matEditId').value = id;
   document.getElementById('matName').value = m.name;
   document.getElementById('matPiecesPerCarton').value = m.piecesPerCarton;
@@ -751,6 +780,7 @@ function editMaterial(id) {
 }
 
 function saveMaterial() {
+  if (matMode === 'existing') { savePurchase(); return; }
   var editId = document.getElementById('matEditId').value;
   var name = document.getElementById('matName').value.trim();
   var pcs = parseInt(document.getElementById('matPiecesPerCarton').value);
@@ -800,6 +830,184 @@ function saveMaterial() {
     showToast(editId ? '✓ تم تحديث المادة' : '✓ تمت إضافة المادة', 'toast-success');
     clearMaterialForm();
   }).catch(function(err) {
+    showToast('فشل الحفظ: ' + err.message, 'toast-error');
+  });
+}
+
+
+/* ───────── MATERIALS: PURCHASE (add stock to an existing material) ───────── */
+var matMode = 'new';
+var purchaseBusy = false;
+
+function applyMatModeUi(mode) {
+  matMode = mode;
+  var ex = (mode === 'existing');
+  document.getElementById('segNew').classList.toggle('active', !ex);
+  document.getElementById('segExisting').classList.toggle('active', ex);
+  document.getElementById('matExistingWrap').style.display = ex ? 'block' : 'none';
+  document.getElementById('matPreview').style.display = ex ? 'block' : 'none';
+  document.getElementById('lblMatCartons').textContent = ex ? 'عدد الكراتين المشتراة (تُضاف للمخزون)' : 'عدد الكراتين الحالي';
+  document.getElementById('lblMatLoose').textContent = ex ? 'قطع إضافية مشتراة (غير مكتملة كارتون)' : 'قطع إضافية (غير مكتملة كارتون)';
+  document.getElementById('lblMatPurchase').textContent = ex ? 'سعر شراء الكارتون (هذه الدفعة)' : 'سعر شراء الكارتون';
+  document.getElementById('lblMatShip').textContent = ex ? 'سعر شحن الكارتون (هذه الدفعة)' : 'سعر شحن الكارتون';
+  if (!ex) document.getElementById('matCurStock').style.display = 'none';
+}
+
+function setMatMode(mode) {
+  applyMatModeUi(mode);
+  clearMaterialForm();
+  if (mode === 'existing') populateMatExistingSelect();
+}
+
+function populateMatExistingSelect() {
+  var sel = document.getElementById('matExistingSelect');
+  if (!sel) return;
+  var prev = sel.value;
+  var ids = Object.keys(materials).sort(function(a, b) { return materials[a].name.localeCompare(materials[b].name, 'ar'); });
+  var html = '<option value="">— اختر المادة —</option>';
+  ids.forEach(function(id) { html += '<option value="' + id + '">' + esc(materials[id].name) + '</option>'; });
+  sel.innerHTML = html;
+  sel.value = (prev && materials[prev]) ? prev : '';
+}
+
+function quickPurchase(id) {
+  if (!materials[id]) return;
+  setMatMode('existing');
+  document.getElementById('matExistingSelect').value = id;
+  onMatExistingChange();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function onMatExistingChange() {
+  var id = document.getElementById('matExistingSelect').value;
+  var m = materials[id];
+  var box = document.getElementById('matCurStock');
+  if (!m) {
+    box.style.display = 'none';
+    var keep = document.getElementById('matExistingSelect').value;
+    clearMaterialForm();
+    return;
+  }
+  var hasSplit = (m.purchasePrice !== undefined);
+  document.getElementById('matName').value = m.name;
+  document.getElementById('matPiecesPerCarton').value = m.piecesPerCarton;
+  document.getElementById('matCartons').value = '';
+  document.getElementById('matLoosePieces').value = '';
+  document.getElementById('matPurchasePrice').value = hasSplit ? m.purchasePrice : m.cartonPrice;
+  document.getElementById('matShippingPrice').value = hasSplit ? (m.shippingPrice || 0) : 0;
+  document.getElementById('matLowThreshold').value = m.lowThreshold || 0;
+  document.getElementById('matUnitLabel').value = (m.unitLabel && m.unitLabel !== 'قطعة') ? m.unitLabel : '';
+  document.getElementById('matCartonLabel').value = (m.cartonLabel && m.cartonLabel !== 'كرتون') ? m.cartonLabel : '';
+  document.getElementById('matSheetsPerUnit').value = m.sheetsPerUnit || '';
+  box.textContent = '📦 المخزون الحالي: ' + stockText(m);
+  box.style.display = 'block';
+  updateComputedPiecePrice();
+  updateMatPreview();
+}
+
+function matPurchaseCalc() {
+  var id = document.getElementById('matExistingSelect').value;
+  var m = materials[id];
+  if (!m) return null;
+  var ppc = parseInt(document.getElementById('matPiecesPerCarton').value) || 0;
+  if (ppc <= 0) return { m: m, err: 'أدخل عدد القطع داخل الكارتون' };
+  var cartons = parseInt(document.getElementById('matCartons').value) || 0;
+  var loose = parseInt(document.getElementById('matLoosePieces').value) || 0;
+  var pur = parseFloat(document.getElementById('matPurchasePrice').value) || 0;
+  var ship = parseFloat(document.getElementById('matShippingPrice').value) || 0;
+  var added = cartons * ppc + loose;
+  var oldTotal = totalPiecesOf(m);
+  var oldPpc = m.piecesPerCarton;
+  var oldPurPiece = ((m.purchasePrice !== undefined) ? m.purchasePrice : m.cartonPrice) / oldPpc;
+  var oldShipPiece = (m.shippingPrice || 0) / oldPpc;
+  var oldPiece = (m.piecePrice !== undefined) ? m.piecePrice : (m.cartonPrice / oldPpc);
+  var newTotal = oldTotal + added;
+  var r = { m: m, id: id, ppc: ppc, cartons: cartons, loose: loose, added: added, oldTotal: oldTotal, newTotal: newTotal,
+            cartonCost: pur + ship, oldValue: oldTotal * oldPiece };
+  if (added <= 0) { r.err = 'أدخل عدد الكراتين أو القطع المشتراة'; return r; }
+  var avgPurPiece = (oldTotal * oldPurPiece + added * (pur / ppc)) / newTotal;
+  var avgShipPiece = (oldTotal * oldShipPiece + added * (ship / ppc)) / newTotal;
+  r.avgPurchase = Math.round(avgPurPiece * ppc * 100) / 100;
+  r.avgShip = Math.round(avgShipPiece * ppc * 100) / 100;
+  r.avgCarton = r.avgPurchase + r.avgShip;
+  r.avgPiece = r.avgCarton / ppc;
+  r.newCartons = Math.floor(newTotal / ppc);
+  r.newLoose = newTotal % ppc;
+  r.purchaseCost = added * (r.cartonCost / ppc);
+  r.newValue = newTotal * r.avgPiece;
+  return r;
+}
+
+function updateMatPreview() {
+  var box = document.getElementById('matPreview');
+  if (!box || matMode !== 'existing') return;
+  var c = matPurchaseCalc();
+  if (!c) { box.innerHTML = '<div class="pv-err">اختر المادة أولاً ثم أدخل الكمية والسعر</div>'; return; }
+  if (c.err) { box.innerHTML = '<h4>معاينة الشراء</h4><div class="pv-err">' + c.err + '</div>'; return; }
+  var u = (c.m.unitLabel || 'قطعة'), cl = (c.m.cartonLabel || 'كرتون');
+  var h = '<h4>📋 معاينة الشراء قبل الحفظ</h4>';
+  h += '<div class="pv-row"><span>الكمية المضافة</span><b>' + c.added + ' ' + esc(u) + '</b></div>';
+  h += '<div class="pv-row"><span>المخزون بعد الإضافة</span><b>' + c.newCartons + ' ' + esc(cl) + ' و' + c.newLoose + ' ' + esc(u) + ' (' + c.newTotal + ')</b></div>';
+  h += '<div class="pv-row"><span>مبلغ هذه الشراء</span><b>' + fmt(c.purchaseCost) + '</b></div>';
+  h += '<div class="pv-row"><span>سعر كلفة ' + esc(cl) + ' بعد المتوسط</span><b>' + fmt(c.avgCarton) + '</b></div>';
+  h += '<div class="pv-row"><span>قيمة مخزون المادة قبل</span><b>' + fmt(c.oldValue) + '</b></div>';
+  h += '<div class="pv-row big"><span>قيمة مخزون المادة بعد</span><b>' + fmt(c.newValue) + '</b></div>';
+  box.innerHTML = h;
+}
+['matPiecesPerCarton','matCartons','matLoosePieces','matPurchasePrice','matShippingPrice'].forEach(function(id) {
+  document.getElementById(id).addEventListener('input', updateMatPreview);
+});
+
+function savePurchase() {
+  if (purchaseBusy) return;
+  var id = document.getElementById('matExistingSelect').value;
+  if (!id) { showToast('اختر المادة أولاً', 'toast-error'); return; }
+  var m = materials[id];
+  if (!m) { showToast('المادة لم تعد موجودة', 'toast-error'); return; }
+  var name = document.getElementById('matName').value.trim();
+  if (!name) { showToast('يرجى إدخال اسم المادة', 'toast-error'); return; }
+  var c = matPurchaseCalc();
+  if (!c || c.err) { showToast(c ? c.err : 'اختر المادة', 'toast-error'); return; }
+  var lowThreshold = parseInt(document.getElementById('matLowThreshold').value) || 0;
+  var unitLabel = document.getElementById('matUnitLabel').value.trim() || 'قطعة';
+  var cartonLabel = document.getElementById('matCartonLabel').value.trim() || 'كرتون';
+  var sheetsPerUnit = parseInt(document.getElementById('matSheetsPerUnit').value) || 0;
+
+  var base = 'materials/' + id + '/';
+  var updates = {};
+  updates[base + 'name'] = name;
+  updates[base + 'piecesPerCarton'] = c.ppc;
+  updates[base + 'cartons'] = c.newCartons;
+  updates[base + 'pieces'] = c.newLoose;
+  updates[base + 'purchasePrice'] = c.avgPurchase;
+  updates[base + 'shippingPrice'] = c.avgShip;
+  updates[base + 'cartonPrice'] = c.avgCarton;
+  updates[base + 'piecePrice'] = c.avgPiece;
+  updates[base + 'lowThreshold'] = lowThreshold;
+  updates[base + 'unitLabel'] = unitLabel;
+  updates[base + 'cartonLabel'] = cartonLabel;
+  updates[base + 'sheetsPerUnit'] = sheetsPerUnit;
+  updates[base + 'updatedAt'] = Date.now();
+
+  var mov = {
+    type: 'purchase',
+    quantity: c.added,
+    balanceAfter: c.newTotal,
+    unitCost: c.cartonCost,
+    amount: c.purchaseCost,
+    date: todayStr(),
+    createdAt: Date.now()
+  };
+  var summary = '«' + name + '»: أُضيف ' + c.added + ' ' + unitLabel + ' — المخزون الآن ' + c.newTotal + ' ' + unitLabel + '، وقيمة مخزونها ' + fmt(c.newValue);
+  purchaseBusy = true;
+  DB.ref().update(updates).then(function() {
+    return MOVREF.child(id).push(mov);
+  }).then(function() {
+    purchaseBusy = false;
+    clearMaterialForm();
+    openInfoModal('✓ تمت إضافة المخزون', '<div style="font-size:15px;font-weight:800;line-height:1.9;color:#1c1c1c">' + esc(summary) + '</div>');
+  }).catch(function(err) {
+    purchaseBusy = false;
     showToast('فشل الحفظ: ' + err.message, 'toast-error');
   });
 }
@@ -899,6 +1107,7 @@ function renderMaterials() {
     rows += '<td style="direction:ltr;text-align:left;font-weight:700;color:' + (matProfit < 0 ? '#f08080' : '#6bdc9a') + '">' + fmt(matProfit) + '</td>';
     rows += '<td>' + (isLow ? '<span class="badge badge-low">منخفض</span>' : '<span class="badge badge-ok">جيد</span>') + '</td>';
     rows += '<td style="text-align:center">';
+    rows += '<button class="mini-btn" onclick="quickPurchase(\'' + id + '\')">➕ شراء</button>';
     rows += '<button class="mini-btn" onclick="editMaterial(\'' + id + '\')">تعديل</button>';
     rows += '<button class="mini-btn" onclick="openMovModal(\'' + id + '\')">السجل</button>';
     rows += '<button class="mini-btn del" onclick="deleteMaterial(\'' + id + '\')">حذف</button>';
@@ -924,7 +1133,7 @@ function openMovModal(id) {
     }
     var rows = '';
     list.forEach(function(mv) {
-      var typeLabel = mv.type === 'sale' ? '<span class="badge badge-low">بيع</span>' : (mv.type === 'return' ? '<span class="badge badge-ok">مرتجع</span>' : '<span class="badge badge-ok">إضافة</span>');
+      var typeLabel = mv.type === 'sale' ? '<span class="badge badge-low">بيع</span>' : (mv.type === 'return' ? '<span class="badge badge-ok">مرتجع</span>' : mv.type === 'purchase' ? '<span class="badge badge-ok">شراء</span>' : '<span class="badge badge-ok">إضافة</span>');
       rows += '<tr><td>' + typeLabel + '</td><td>' + mv.quantity + ' قطعة</td><td>' + mv.balanceAfter + ' قطعة</td><td>' + mv.date + '</td></tr>';
     });
     tbody.innerHTML = rows;
